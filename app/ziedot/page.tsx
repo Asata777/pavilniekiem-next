@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import CopyButton from "@/components/CopyButton";
+import Btn from "@/components/Btn";
+import QRCodeModal from "@/components/QRCodeModal";
 import { getSiteConfig } from "@/lib/server-fetch";
 
 export const metadata: Metadata = { title: "Ziedot" };
+
+const EVERYPAY_URL = "https://igw-seb-demo.every-pay.com/lp/74m8e8ttsa";
+const QR_CODE_URL = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(EVERYPAY_URL)}`;
 
 export default async function DonatePage() {
   const site = await getSiteConfig();
@@ -16,19 +21,32 @@ export default async function DonatePage() {
             <p className="mb-7 font-serif text-3xl leading-tight md:text-[44px] md:leading-[1.2]">
               Mūsu draudzes darbs var pastāvēt <i className="text-ember">vienīgi pateicoties ziedojumiem.</i>
             </p>
+
+            {/* 1. QR Code + EveryPay Button Block */}
+            <div className="mb-6 max-w-5xl mx-auto rounded-[24px] bg-white p-4 grid grid-cols-[auto_auto_1fr_auto] gap-3 md:p-5 md:max-w-none md:mx-0 md:gap-4 items-center">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-sun font-serif text-lg font-semibold md:size-14 md:text-xl">1</span>
+              <QRCodeModal qrUrl={QR_CODE_URL} alt="QR kods ziedojumam EveryPay" size={18} className="md:size-12" />
+              <div className="hidden md:block text-left min-w-0">
+                <h4 className="font-serif text-base md:text-lg">Every Pay</h4>
+                <p className="text-[11px] text-muted mt-0.5">Skenē QR kodu vai nospied pogu</p>
+              </div>
+              <Btn href={EVERYPAY_URL} variant="sun" external className="shrink-0 px-3 py-1.5 text-xs md:px-4 md:py-2 md:text-sm whitespace-nowrap">
+                Ziedot
+              </Btn>
+            </div>
+
             {[
               ["Klātienē", `Skaidrā naudā dievkalpojuma laikā — katru svētdienu plkst. ${site.serviceTime}.`],
               ["Bankas pārskaitījums", "Izmanto rekvizītu un norādi mērķi — «Ziedojums»."],
             ].map(([t, d], i) => (
-              <div key={t} className="mb-4 max-w-xs mx-auto rounded-[28px] bg-white p-5 flex items-center gap-4 md:flex md:items-center md:gap-5 md:p-7 md:p-8 md:max-w-none md:mx-0">
-                <span className="grid size-14 shrink-0 place-items-center rounded-full bg-sun font-serif text-xl font-semibold md:size-16 md:text-2xl">{i + 1}</span>
-                <div className="text-center md:text-left">
-                  <h4 className="mb-1 font-serif text-xl md:text-2xl">{t}</h4>
-                  <p className="text-sm leading-relaxed text-muted md:text-base">{d}</p>
+              <div key={t} className="mb-4 max-w-5xl mx-auto rounded-[24px] bg-white p-4 grid grid-cols-[auto_1fr] items-center gap-4 md:grid-cols-[auto_1fr_auto] md:p-5 md:max-w-none md:mx-0">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-sun font-serif text-lg font-semibold md:size-14 md:text-xl">{i + 2}</span>
+                <div className="text-left">
+                  <h4 className="mb-1 font-serif text-lg md:text-xl">{t}</h4>
+                  <p className="text-sm leading-relaxed text-muted">{d}</p>
                 </div>
               </div>
             ))}
-            <p className="mt-7 rounded-[28px] bg-sand-dark p-8 text-center font-serif text-2xl md:text-3xl">Paldies par Tavu atbalstu!</p>
           </div>
 
           <section className="w-full max-w-md mx-auto md:max-w-none md:mx-0 rounded-[32px] bg-sea p-6 text-white md:p-10">
@@ -47,6 +65,11 @@ export default async function DonatePage() {
             ))}
           </section>
         </div>
+
+        {/* Paldies - at the very bottom on mobile, centered on desktop */}
+        <p className="mt-10 lg:mt-0 lg:col-span-2 text-center rounded-[28px] bg-sand-dark p-8 font-serif text-2xl md:text-3xl">
+          Paldies par Tavu atbalstu!
+        </p>
       </main>
     </>
   );
