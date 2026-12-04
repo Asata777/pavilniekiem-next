@@ -3,8 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import Btn from "@/components/Btn";
+import QRCodeModal from "@/components/QRCodeModal";
 import { Icon } from "@/components/Icon";
 import { formatDate, getSermons, getSermonBySlug } from "@/lib/server-fetch";
+
+const EVERYPAY_URL = "https://igw-seb-demo.every-pay.com/lp/74m8e8ttsa";
+const QR_CODE_URL = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(EVERYPAY_URL)}`;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -92,7 +96,10 @@ export default async function SermonPage({ params }: Props) {
             <div className="mb-5 rounded-3xl bg-sea p-6 text-white">
               <h3 className="mb-3 font-serif text-2xl">Atbalsti draudzi</h3>
               <p className="mb-4 text-sm leading-7 opacity-90">Ziedot var klātienē dievkalpojuma laikā vai ar bankas pārskaitījumu.</p>
-              <Btn href="/ziedot" variant="sun">Ziedot</Btn>
+              <div className="mb-4 flex items-center justify-center gap-4">
+                <Btn href={EVERYPAY_URL} variant="sun" external className="w-full sm:w-auto">Ziedot</Btn>
+                <QRCodeModal qrUrl={QR_CODE_URL} alt="QR kods ziedojumam EveryPay" size={28} />
+              </div>
             </div>
             <div className="rounded-3xl bg-white p-6">
               <h3 className="mb-3 font-serif text-2xl">Citas svētrunas</h3>
