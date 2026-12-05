@@ -24,14 +24,14 @@ export default async function ContactsPage() {
               const inner = (
                 <>
                   <span className="grid size-[54px] shrink-0 place-items-center rounded-full bg-[#fde7c5] text-ember"><Icon name={c.icon} size={22} /></span>
-                  <span className="min-w-0">
+                  <span className="min-w-0 overflow-hidden">
                     <small className="text-xs font-bold uppercase tracking-[.14em] text-ember">{c.label}</small>
-                    <b className="mt-1 block break-words font-serif text-[22px] font-medium leading-snug">{c.title}</b>
+                    <b className="mt-1 block break-all font-serif text-[22px] font-medium leading-snug">{c.title}</b>
                     <span className="text-sm text-[#6c8286]">{c.note}</span>
                   </span>
                 </>
               );
-              const cls = "flex items-center gap-[18px] rounded-3xl bg-white px-7 py-6";
+              const cls = "flex items-center gap-[18px] rounded-3xl bg-white px-7 py-6 min-w-0";
               return c.href ? (
                 <a
                   key={c.label}
